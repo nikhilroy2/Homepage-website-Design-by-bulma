@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KN Design - Premium Mental Health Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+    <style>
+        :root {
+            --primary-color: #482e93;
+            --secondary-color: #02b4be;
+            --accent-color: #ffffff;
+            --dark-purple: #3a2473;
+            --light-purple: #6b59cc;
+            --dark-teal: #028a94;
+            --light-teal: #4cc9d2;
+            --text-dark: #2c3e50;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --bg-ultra-light: #fbfcfd;
+            
+            --gradient-primary: linear-gradient(135deg, #482e93 0%, #6b59cc 25%, #8b7dd8 50%, #02b4be 100%);
+            --gradient-secondary: linear-gradient(135deg, #02b4be 0%, #4cc9d2 50%, #7dd3dc 100%);
+            --gradient-tertiary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-warm: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-cool: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-sunset: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 8px 32px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 60px rgba(15, 23, 42, 0.12);
+            --shadow-xl: 0 32px 80px rgba(15, 23, 42, 0.16);
+            --shadow-2xl: 0 48px 120px rgba(15, 23, 42, 0.20);
+            --shadow-premium: 0 32px 120px rgba(72, 46, 147, 0.15);
+            
+            --blur-sm: blur(4px);
+            --blur-md: blur(12px);
+            --blur-lg: blur(24px);
+            --blur-xl: blur(40px);
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: var(--bg-ultra-light);
+            line-height: 1.6;
+        }
+
+        /* Glass Effects */
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: var(--blur-lg);
+            -webkit-backdrop-filter: var(--blur-lg);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: var(--blur-lg);
+            -webkit-backdrop-filter: var(--blur-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-premium);
+        }
+
+        /* Header */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: var(--blur-xl);
+            -webkit-backdrop-filter: var(--blur-xl);
+            box-shadow: 0 8px 60px rgba(72, 46, 147, 0.08);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border-bottom: 1px solid rgba(72, 46, 147, 0.05);
+            position: fixed;
+            z-index: 1000;
+        }
+
+        .navbar-item {
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            letter-spacing: 0.3px;
+            color: var(--text-dark) !important;
+        }
+
+        .navbar-item:hover {
+            background: rgba(72, 46, 147, 0.05);
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Logo */
+        .logo-ultra {
+            background: var(--gradient-primary);
+            padding: 14px 28px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: 2px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .logo-ultra:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Hero Section */
+        .hero-ultra {
+            background: var(--gradient-primary);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-ultra::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.12) 0%, transparent 40%);
+        }
+
+        .hero-ultra::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to top, var(--bg-ultra-light) 0%, transparent 100%);
+            z-index: 1;
+        }
+
+        .hero-content-ultra {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-title-ultra {
+            font-size: 5rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle-ultra {
+            font-size: 1.6rem;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            font-weight: 400;
+            color: rgba(255,255,255,0.9);
+            letter-spacing: 0.5px;
+        }
+
+        /* Wave Divider */
+        .wave-ultra {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 2;
+            height: 120px;
+        }
+
+        .wave-ultra svg {
+            position: relative;
+            display: block;
+            width: calc(150% + 1.3px);
+            height: 120px;
+        }
+
+        .wave-ultra .shape-fill {
+            fill: var(--bg-ultra-light);
+            filter: drop-shadow(0 -8px 16px rgba(72, 46, 147, 0.1));
+        }
+
+        /* Cards */
+        .card-ultra {
+            background: var(--glass-card);
+            border-radius: 32px;
+            box-shadow: var(--shadow-premium);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: var(--blur-lg);
+        }
+
+        
+
+        .card-ultra:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        /* Sections */
+        .section-ultra {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .section-ultra.alt {
+            background: linear-gradient(135deg, 
+                rgba(72, 46, 147, 0.02) 0%, 
+                rgba(2, 180, 190, 0.02) 50%,
+                rgba(72, 46, 147, 0.02) 100%);
+        }
+
+        .section-title-ultra {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            letter-spacing: -1px;
+        }
+
+        .section-title-ultra::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: var(--gradient-secondary);
+            border-radius: 3px;
+        }
+
+        .section-subtitle-ultra {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* Banners */
+        .banner-ultra {
+            background: var(--gradient-primary);
+            position: relative;
+            padding: 8rem 0;
+            margin: 6rem 0;
+            overflow: hidden;
+        }
+
+        .banner-ultra::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.12) 0%, transparent 40%);
+        }
+
+        /* Buttons */
+        .btn-ultra {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-ultra:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: var(--shadow-2xl);
+            color: white;
+        }
+
+        .btn-secondary-ultra {
+            background: var(--gradient-secondary);
+        }
+
+        .btn-warm-ultra {
+            background: var(--gradient-warm);
+        }
+
+        /* Count Display */
+        .count-ultra {
+            text-align: center;
+            padding: 3rem;
+            position: relative;
+        }
+
+        .count-number-ultra {
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 0.9;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .count-label-ultra {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        /* Feature Cards */
+        .feature-card-ultra {
+            background: var(--glass-card);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: var(--blur-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card-ultra::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .feature-card-ultra:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-icon-ultra {
+            font-size: 3rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        /* Gallery */
+        .gallery-ultra {
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            height: 400px;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-ultra:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        /* Forms */
+        .form-ultra {
+            border: 2px solid rgba(72, 46, 147, 0.1);
+            border-radius: 20px;
+            padding: 20px 24px;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: var(--blur-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-ultra:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 6px rgba(2, 180, 190, 0.15);
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer-ultra {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 6rem 0 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-ultra::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(2, 180, 190, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+        }
+
+        /* Animations - Fixed fade issues */
+        .fade-ultra {
+            opacity: 1; /* Changed from 0 to 1 to show content by default */
+            transform: translateY(0); /* Reset transform */
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-ultra.animate {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .fade-ultra.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-left-ultra {
+            opacity: 1; /* Fixed - show by default */
+            transform: translateX(0); /* Fixed - reset transform */
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide-right-ultra {
+            opacity: 1; /* Fixed - show by default */
+            transform: translateX(0); /* Fixed - reset transform */
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scale-ultra {
+            opacity: 1; /* Fixed - show by default */
+            transform: scale(1); /* Fixed - reset transform */
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title-ultra {
+                font-size: 3rem;
+            }
+            
+            .section-title-ultra {
+                font-size: 2.5rem;
+            }
+
+            .count-number-ultra {
+                font-size: 3rem;
+            }
+
+            .section-ultra {
+                padding: 5rem 0;
+            }
+
+            .banner-ultra {
+                padding: 5rem 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes floatAnimation {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-element {
+            animation: floatAnimation 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseUltra {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .pulse-ultra {
+            animation: pulseUltra 3s ease-in-out infinite;
+        }
+
+        .glow-ultra {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .glow-ultra:hover {
+            box-shadow: var(--shadow-2xl);
+        }
+
+       /* Events Carousel Styles */
+        .event-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .event-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .event-date {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        .info-overlay {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .event-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .event-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn-ultra {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-ultra:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+            color: white;
+        }
+
+        /* News Blog Styles */
+        .news-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+        }
+
+        .news-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .news-date {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        .news-description {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .read-more-btn {
+            color: var(--secondary-color);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .read-more-btn:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* Gallery Styles */
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-play-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        /* Endorsements Styles */
+        .endorsement-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .endorsement-quote {
+            font-size: 1.1rem;
+            color: #334155;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .endorser-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin: 0 auto 1rem;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .endorser-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .endorser-role {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Swiper Customization */
+        .swiper-button-next,
+        .swiper-button-prev {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            width: 50px !important;
+            height: 50px !important;
+            margin-top: -25px !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 18px !important;
+            color: var(--primary-color) !important;
+            font-weight: 700;
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .swiper-pagination-bullet {
+            width: 12px !important;
+            height: 12px !important;
+            background: #cbd5e1 !important;
+            opacity: 1 !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--primary-color) !important;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .section-title-ultra {
+                font-size: 2.5rem;
+            }
+            
+            .event-card,
+            .news-card {
+                height: auto;
+                min-height: 400px;
+            }
+            
+            .endorsement-card {
+                height: auto;
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar is-fixed-top" role="navigation">
+        <div class="container">
+            <div class="navbar-brand" style="align-items: center;">
+                <div class="navbar-item">
+                    <div class="">
+                        <img src="./logo.jpg" style="max-height: 3rem;" alt="">
+                    </div>
+                </div>
+                <a class="navbar-burger" id="burger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </a>
+            </div>
+            <div class="navbar-menu" id="nav-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="#home">Home</a>
+                    <a class="navbar-item" href="#about">About</a>
+                    <a class="navbar-item" href="#support-groups">Support Groups</a>
+                    <a class="navbar-item" href="#register">Register / Join</a>
+                    <a class="navbar-item" href="#donate">Donate</a>
+                    <a class="navbar-item" href="#events">Events</a>
+                    <a class="navbar-item" href="#resources">Tools & Resources</a>
+                    <a class="navbar-item" href="#news">News Blog</a>
+                    <a class="navbar-item" href="#endorsements">Endorsements</a>
+                    <a class="navbar-item" href="#gallery">Gallery</a>
+                    <a class="navbar-item" href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-ultra" id="home">
+        <div class="container">
+            <div class="hero-content-ultra has-text-centered">
+                <h1 class="hero-title-ultra">
+                    Healing Minds,<br>Building Hope
+                </h1>
+                <p class="hero-subtitle-ultra">
+                    Premium mental health support and crisis intervention services<br>
+                    transforming lives through compassionate care and innovative wellness solutions
+                </p>
+                <div>
+                    <a href="#about" class="btn-ultra">
+                        <i class="fas fa-heart mr-2"></i>Discover Excellence
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="wave-ultra">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="section-ultra" id="about">
+        <div class="container">
+            <div class="columns is-vcentered is-centered">
+                <div class="column is-8 has-text-centered">
+                    <h2 class="section-title-ultra">Our Mission</h2>
+                    <p class="section-subtitle-ultra">
+                        We are defined by our unwavering commitment to providing world-class, compassionate mental health support.
+                        Our mission transcends traditional care—we create transformative experiences that nurture healing, inspire
+                        hope,
+                        and empower individuals with cutting-edge tools for sustainable recovery and personal excellence.
+                    </p>
+            
+                </div>
+            </div>
+            
+            <div class="columns is-vcentered">
+                <div class="column is-6">
+                   
+                    <div class="content">
+                        <div class="feature-card-ultra mb-4 glow-ultra">
+                            <div class="feature-icon-ultra">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="title is-5" style="color: var(--primary-color);">Inspirational Excellence</h4>
+                            <p class="has-text-grey-dark">We believe in the transformative power of hope, resilience, and human potential</p>
+                        </div>
+                        <div class="feature-card-ultra mb-4 glow-ultra">
+                            <div class="feature-icon-ultra">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h4 class="title is-5" style="color: var(--primary-color);">Warm Compassion</h4>
+                            <p class="has-text-grey-dark">Creating premium, welcoming environments where every individual feels valued and understood</p>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="card-ultra p-6 has-text-centered float-element">
+                        <div class="has-text-centered mb-5">
+                            <i class="fas fa-users fa-6x pulse-ultra" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <h3 class="title is-2" style="color: var(--primary-color);">Join Our Elite Community</h3>
+                        <p class="count-number-ultra" id="memberCount">2,847</p>
+                        <p class="count-label-ultra">Premium Members</p>
+                        <div class="mt-5">
+                            <a href="#register" class="btn-ultra">
+                                <i class="fas fa-crown mr-2"></i>Join Excellence
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Groups Banner -->
+    <section class="banner-ultra" id="support-groups">
+        <div class="container">
+            <div class="has-text-centered" style="position: relative; z-index: 2;">
+                <h2 class="title is-1 has-text-white mb-5" style="font-size: 4rem; font-weight: 800;">
+                    <i class="fas fa-hands-helping mr-4"></i>
+                    Elite Support Groups
+                </h2>
+                <p class="subtitle is-2 has-text-white mb-6" style="max-width: 900px; margin: 0 auto 4rem; font-weight: 400; line-height: 1.6;">
+                    Connect with like-minded individuals on transformative healing journeys. Our premium support groups 
+                    provide exclusive spaces for sharing profound experiences, mastering advanced coping strategies, 
+                    and building lifelong meaningful connections.
+                </p>
+                <a href="#support-groups" class="btn-ultra btn-secondary-ultra">
+                    <i class="fas fa-sparkles mr-2"></i>Explore Premium Groups
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Banner -->
+    <section class="section-ultra alt" id="register">
+        <div class="container">
+            <div class="card-ultra p-6">
+                <div class="columns is-vcentered">
+                    <div class="column is-8">
+                        <h2 class="title is-1" style="color: var(--primary-color); font-weight: 800;">
+                            <i class="fas fa-gem mr-3"></i>
+                            Ready to Transform Your Life?
+                        </h2>
+                        <p class="subtitle is-3 has-text-grey-dark" style="font-weight: 400; line-height: 1.6;">
+                            Take the first step towards extraordinary healing and join our exclusive community 
+                            of individuals committed to premium mental wellness excellence.
+                        </p>
+                    </div>
+                    <div class="column is-4 has-text-right">
+                        <a href="#register" class="btn-ultra btn-warm-ultra">
+                            <i class="fas fa-rocket mr-2"></i>Start Excellence
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate Banner -->
+    <section class="banner-ultra" id="donate">
+        <div class="container">
+            <div class="has-text-centered" style="position: relative; z-index: 2;">
+                <h2 class="title is-1 has-text-white mb-5" style="font-size: 4rem; font-weight: 800;">
+                    <i class="fas fa-gift mr-4"></i>
+                    Invest in Transformation
+                </h2>
+                <p class="subtitle is-2 has-text-white mb-6" style="max-width: 900px; margin: 0 auto 4rem; font-weight: 400; line-height: 1.6;">
+                    Your premium contribution powers life-changing mental health innovations and provides 
+                    essential wellness services to those seeking transformation. Every investment creates 
+                    profound, lasting impact in someone's journey to excellence.
+                </p>
+                <a href="#donate" class="btn-ultra btn-warm-ultra">
+                    <i class="fas fa-heart mr-2"></i>Donate
+                </a>
+            </div>
+        </div>
+    </section>
+
+      <!-- Events Section -->
+    <section class="section-ultra" id="events">
+        <div class="container">
+            <h2 class="section-title-ultra">Exclusive Events</h2>
+            <p class="section-subtitle-ultra">Join premium workshops, masterclasses, and transformational community gatherings</p>
+            
+            <div class="swiper eventsSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="event-card" onclick="openEventDetails('mindfulness-mastery')">
+                            <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=1999&q=80');">
+                                <div class="event-date">March 15, 2025</div>
+                                <div class="info-overlay">
+                                    <i class="fas fa-info-circle"></i> Click for details
+                                </div>
+                            </div>
+                            <div class="event-content">
+                                <div>
+                                    <h3 class="event-title">Advanced Mindfulness Mastery</h3>
+                                    <p class="event-description">Master cutting-edge mindfulness techniques for elite stress management and anxiety transformation.</p>
+                                </div>
+                                <a href="#" class="btn-ultra">
+                                    <i class="fas fa-ticket-alt"></i> Secure Spot
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="event-card" onclick="openEventDetails('group-therapy')">
+                            <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1631&q=80');">
+                                <div class="event-date">March 20, 2025</div>
+                                <div class="info-overlay">
+                                    <i class="fas fa-info-circle"></i> Click for details
+                                </div>
+                            </div>
+                            <div class="event-content">
+                                <div>
+                                    <h3 class="event-title">Elite Group Therapy Excellence</h3>
+                                    <p class="event-description">Premium group therapy sessions for depression and anxiety with world-class facilitators.</p>
+                                </div>
+                                <a href="#" class="btn-ultra">
+                                    <i class="fas fa-users"></i> Reserve Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="event-card" onclick="openEventDetails('wellness-summit')">
+                            <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                                <div class="event-date">March 25, 2025</div>
+                                <div class="info-overlay">
+                                    <i class="fas fa-info-circle"></i> Click for details
+                                </div>
+                            </div>
+                            <div class="event-content">
+                                <div>
+                                    <h3 class="event-title">Wellness Innovation Summit</h3>
+                                    <p class="event-description">Exclusive summit featuring breakthrough mental health innovations and future wellness trends.</p>
+                                </div>
+                                <a href="#" class="btn-ultra">
+                                    <i class="fas fa-rocket"></i> Join Summit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="event-card" onclick="openEventDetails('trauma-healing')">
+                            <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2020&q=80');">
+                                <div class="event-date">April 2, 2025</div>
+                                <div class="info-overlay">
+                                    <i class="fas fa-info-circle"></i> Click for details
+                                </div>
+                            </div>
+                            <div class="event-content">
+                                <div>
+                                    <h3 class="event-title">Trauma Healing Workshop</h3>
+                                    <p class="event-description">Comprehensive trauma-informed healing workshop using proven therapeutic techniques.</p>
+                                </div>
+                                <a href="#" class="btn-ultra">
+                                    <i class="fas fa-heart"></i> Begin Healing
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="event-card" onclick="openEventDetails('anxiety-mastery')">
+                            <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1552581234-26160f608093?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                                <div class="event-date">April 8, 2025</div>
+                                <div class="info-overlay">
+                                    <i class="fas fa-info-circle"></i> Click for details
+                                </div>
+                            </div>
+                            <div class="event-content">
+                                <div>
+                                    <h3 class="event-title">Anxiety Mastery Bootcamp</h3>
+                                    <p class="event-description">Intensive 2-day bootcamp to master anxiety using CBT and mindfulness techniques.</p>
+                                </div>
+                                <a href="#" class="btn-ultra">
+                                    <i class="fas fa-shield-alt"></i> Master Anxiety
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="event-card" onclick="openEventDetails('couples-retreat')">
+                            <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1516627145497-ae4754d5ecca?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80');">
+                                <div class="event-date">April 15, 2025</div>
+                                <div class="info-overlay">
+                                    <i class="fas fa-info-circle"></i> Click for details
+                                </div>
+                            </div>
+                            <div class="event-content">
+                                <div>
+                                    <h3 class="event-title">Couples Therapy Retreat</h3>
+                                    <p class="event-description">Weekend intensive retreat for couples seeking to strengthen communication.</p>
+                                </div>
+                                <a href="#" class="btn-ultra">
+                                    <i class="fas fa-heart"></i> Reconnect
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="event-card" onclick="openEventDetails('depression-breakthrough')">
+                            <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                                <div class="event-date">April 22, 2025</div>
+                                <div class="info-overlay">
+                                    <i class="fas fa-info-circle"></i> Click for details
+                                </div>
+                            </div>
+                            <div class="event-content">
+                                <div>
+                                    <h3 class="event-title">Depression Breakthrough Session</h3>
+                                    <p class="event-description">Transformative workshop combining behavioral activation and positive psychology.</p>
+                                </div>
+                                <a href="#" class="btn-ultra">
+                                    <i class="fas fa-sun"></i> Find Light
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="event-card" onclick="openEventDetails('resilience-training')">
+                            <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+                                <div class="event-date">April 30, 2025</div>
+                                <div class="info-overlay">
+                                    <i class="fas fa-info-circle"></i> Click for details
+                                </div>
+                            </div>
+                            <div class="event-content">
+                                <div>
+                                    <h3 class="event-title">Mental Resilience Training</h3>
+                                    <p class="event-description">Build unshakeable mental resilience through evidence-based techniques.</p>
+                                </div>
+                                <a href="#" class="btn-ultra">
+                                    <i class="fas fa-mountain"></i> Build Strength
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Blog Section -->
+    <section class="section-ultra alt" id="news">
+        <div class="container">
+            <h2 class="section-title-ultra">Premium Insights & Updates</h2>
+            <p class="section-subtitle-ultra">Stay informed with cutting-edge mental health research and exclusive community updates</p>
+            
+            <div class="swiper newsSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=1650&q=80');"></div>
+                            <div class="news-content">
+                                <h3 class="news-title">Revolutionary Depression Treatment: Advanced Therapeutic Breakthroughs</h3>
+                                <p class="news-date">March 10, 2025</p>
+                                <p class="news-description">Discover groundbreaking depression treatment methodologies and how our premium services integrate these innovations for transformational healing outcomes.</p>
+                                <a href="#" class="read-more-btn">Read Premium Article <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                            <div class="news-content">
+                                <h3 class="news-title">Elite Telehealth Services: The Future of Premium Care</h3>
+                                <p class="news-date">March 8, 2025</p>
+                                <p class="news-description">Experience our revolutionary telehealth platform offering world-class remote support with cutting-edge technology and personalized care.</p>
+                                <a href="#" class="read-more-btn">Explore Innovation <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                            <div class="news-content">
+                                <h3 class="news-title">Mental Health Excellence Month: Celebrating Transformation</h3>
+                                <p class="news-date">March 5, 2025</p>
+                                <p class="news-description">Join our premium awareness campaign featuring exclusive events, expert insights, and community celebrations of mental wellness achievements.</p>
+                                <a href="#" class="read-more-btn">Join Celebration <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                            <div class="news-content">
+                                <h3 class="news-title">AI-Powered Mental Health Diagnostics: The Next Frontier</h3>
+                                <p class="news-date">March 3, 2025</p>
+                                <p class="news-description">Explore how artificial intelligence is revolutionizing mental health diagnostics and treatment planning in our premium practice.</p>
+                                <a href="#" class="read-more-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                            <div class="news-content">
+                                <h3 class="news-title">Breakthrough Research in Anxiety Treatment Protocols</h3>
+                                <p class="news-date">March 1, 2025</p>
+                                <p class="news-description">Latest findings from our clinical research team on innovative anxiety treatment methods showing remarkable success rates.</p>
+                                <a href="#" class="read-more-btn">View Research <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1631&q=80');"></div>
+                            <div class="news-content">
+                                <h3 class="news-title">Community Success Stories: Transformational Journeys</h3>
+                                <p class="news-date">February 28, 2025</p>
+                                <p class="news-description">Inspiring stories from our premium community members who have achieved remarkable breakthroughs in their mental health journey.</p>
+                                <a href="#" class="read-more-btn">Read Stories <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                            <div class="news-content">
+                                <h3 class="news-title">Expanding Our Premium Wellness Centers Nationwide</h3>
+                                <p class="news-date">February 25, 2025</p>
+                                <p class="news-description">Announcing the opening of five new state-of-the-art wellness centers, bringing premium mental health care closer to you.</p>
+                                <a href="#" class="read-more-btn">Find Locations <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                            <div class="news-content">
+                                <h3 class="news-title">Mindfulness in the Digital Age: Expert Insights</h3>
+                                <p class="news-date">February 22, 2025</p>
+                                <p class="news-description">Our leading mindfulness experts share insights on maintaining mental wellness in an increasingly connected world.</p>
+                                <a href="#" class="read-more-btn">Read Insights <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section-ultra" id="gallery">
+        <div class="container">
+            <h2 class="section-title-ultra">Our Premium Community</h2>
+            <p class="section-subtitle-ultra">Witness moments of transformation, hope, and excellence in our elite wellness community</p>
+            
+            <div class="swiper gallerySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2020&q=80');" onclick="openGalleryItem('meditation-session')">
+                            <div class="gallery-overlay">
+                                <div class="gallery-play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1631&q=80');" onclick="openGalleryItem('group-session')">
+                            <div class="gallery-overlay">
+                                <div class="gallery-play-btn">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');" onclick="openGalleryItem('workshop-highlight')">
+                            <div class="gallery-overlay">
+                                <div class="gallery-play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=1999&q=80');" onclick="openGalleryItem('mindfulness-practice')">
+                            <div class="gallery-overlay">
+                                <div class="gallery-play-btn">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1552581234-26160f608093?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');" onclick="openGalleryItem('therapy-room')">
+                            <div class="gallery-overlay">
+                                <div class="gallery-play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1516627145497-ae4754d5ecca?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80');" onclick="openGalleryItem('couples-session')">
+                            <div class="gallery-overlay">
+                                <div class="gallery-play-btn">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');" onclick="openGalleryItem('wellness-center')">
+                            <div class="gallery-overlay">
+                                <div class="gallery-play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');" onclick="openGalleryItem('community-event')">
+                            <div class="gallery-overlay">
+                                <div class="gallery-play-btn">
+                                    <i class="fas fa-images"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+ <!-- Endorsements Section -->
+    <section class="section-ultra alt" id="endorsements">
+        <div class="container">
+            <h2 class="section-title-ultra">Elite Professional Endorsements</h2>
+            <p class="section-subtitle-ultra">Trusted and recommended by leading healthcare professionals and wellness experts</p>
+            
+            <div class="columns is-multiline">
+                <div class="column is-6">
+                    <div class="card-ultra p-5 glow-ultra">
+                        <div class="media">
+                            <div class="media-left">
+                                <div class="image is-96x96" style="background: var(--gradient-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 800;">SJ</div>
+                            </div>
+                            <div class="media-content">
+                                <h4 class="title is-4" style="color: var(--primary-color);">Dr. Sarah Johnson</h4>
+                                <p class="subtitle is-6" style="color: var(--text-light);">Licensed Clinical Psychologist & Wellness Expert</p>
+                                <p class="is-italic has-text-grey-dark" style="font-size: 1.1rem; line-height: 1.6;">"Exceptional care standards and revolutionary therapeutic approaches. KN Design sets the gold standard for premium mental health services. Highly recommended for elite wellness seekers."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="card-ultra p-5 glow-ultra">
+                        <div class="media">
+                            <div class="media-left">
+                                <div class="image is-96x96" style="background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 800;">MC</div>
+                            </div>
+                            <div class="media-content">
+                                <h4 class="title is-4" style="color: var(--primary-color);">Dr. Michael Chen</h4>
+                                <p class="subtitle is-6" style="color: var(--text-light);">Renowned Psychiatrist & Mental Health Innovator</p>
+                                <p class="is-italic has-text-grey-dark" style="font-size: 1.1rem; line-height: 1.6;">"A transformative force in mental health excellence. Their innovative approaches and compassionate care delivery represent the future of premium wellness services."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Endorsements Section -->
+    <section class="section-ultra alt" id="endorsements">
+        <div class="container">
+            <h2 class="section-title-ultra">Client Testimonials</h2>
+            <p class="section-subtitle-ultra">Hear from our premium community members about their transformational experiences</p>
+            
+            <div class="swiper endorsementsSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="endorsement-card">
+                            <div class="endorsement-quote">
+                                "The premium mindfulness program completely transformed my approach to anxiety. The personalized attention and cutting-edge techniques provided results I never thought possible."
+                            </div>
+                            <div>
+                                <div class="endorser-avatar" style="background-image: url('https://images.unsplash.com/photo-1494790108755-2616b612b784?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                                <div class="endorser-name">Sarah Johnson</div>
+                                <div class="endorser-role">Marketing Executive</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="endorsement-card">
+                            <div class="endorsement-quote">
+                                "Their innovative telehealth platform made accessing world-class mental health support incredibly convenient. The quality of care exceeded all my expectations."
+                            </div>
+                            <div>
+                                <div class="endorser-avatar" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                                <div class="endorser-name">Michael Chen</div>
+                                <div class="endorser-role">Tech Entrepreneur</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="endorsement-card">
+                            <div class="endorsement-quote">
+                                "The couples therapy retreat saved our marriage. The intensive weekend format and expert facilitators created breakthroughs we couldn't achieve elsewhere."
+                            </div>
+                            <div>
+                                <div class="endorser-avatar" style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                                <div class="endorser-name">Emily Rodriguez</div>
+                                <div class="endorser-role">Healthcare Professional</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="endorsement-card">
+                            <div class="endorsement-quote">
+                                "After years of struggling with depression, their breakthrough treatment program gave me hope again. The comprehensive approach addressed every aspect of my healing."
+                            </div>
+                            <div>
+                                <div class="endorser-avatar" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                                <div class="endorser-name">David Thompson</div>
+                                <div class="endorser-role">Creative Director</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="endorsement-card">
+                            <div class="endorsement-quote">
+                                "The trauma healing workshop was life-changing. The safe environment and expert guidance helped me process experiences I never thought I could overcome."
+                            </div>
+                            <div>
+                                <div class="endorser-avatar" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                                <div class="endorser-name">Lisa Martinez</div>
+                                <div class="endorser-role">Social Worker</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="endorsement-card">
+                            <div class="endorsement-quote">
+                                "Their mental resilience training program equipped me with tools I use daily. The investment in my mental health has paid dividends in every area of my life."
+                            </div>
+                            <div>
+                                <div class="endorser-avatar" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                                <div class="endorser-name">James Wilson</div>
+                                <div class="endorser-role">Financial Advisor</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="endorsement-card">
+                            <div class="endorsement-quote">
+                                "The group therapy sessions created a supportive community I never knew I needed. The connections formed here continue to support my ongoing growth."
+                            </div>
+                            <div>
+                                <div class="endorser-avatar" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                                <div class="endorser-name">Amanda Foster</div>
+                                <div class="endorser-role">Interior Designer</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="endorsement-card">
+                            <div class="endorsement-quote">
+                                "As a healthcare professional myself, I was impressed by their evidence-based approach and the measurable outcomes they achieved with my anxiety treatment."
+                            </div>
+                            <div>
+                                <div class="endorser-avatar" style="background-image: url('https://images.unsplash.com/photo-1582233479366-6d38bc390a08?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                                <div class="endorser-name">Dr. Robert Kim</div>
+                                <div class="endorser-role">Physician</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+   
+    <!-- Statistics Section -->
+    <section class="section-ultra">
+        <div class="container">
+            <div class="columns has-text-centered">
+                <div class="column count-ultra">
+                    <p class="count-number-ultra">2,847</p>
+                    <p class="count-label-ultra">Premium Members</p>
+                </div>
+                <div class="column count-ultra">
+                    <p class="count-number-ultra">150</p>
+                    <p class="count-label-ultra">Elite Support Groups</p>
+                </div>
+                <div class="column count-ultra">
+                    <p class="count-number-ultra">25</p>
+                    <p class="count-label-ultra">Expert Professionals</p>
+                </div>
+                <div class="column count-ultra">
+                    <p class="count-number-ultra">10</p>
+                    <p class="count-label-ultra">Years of Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-ultra alt" id="contact">
+        <div class="container">
+            <div class="columns">
+                <div class="column is-6">
+                    <h2 class="section-title-ultra has-text-left">Connect with Excellence</h2>
+                    <div class="content" style="padding: 2rem 0;">
+                        <div class="card-ultra p-4 mb-4">
+                            <p class="has-text-grey-dark mb-0" style="font-size: 1.1rem;">
+                                <i class="fas fa-map-marker-alt has-text-secondary mr-3" style="color: var(--secondary-color);"></i>
+                                <strong>Premium Wellness Center</strong><br>
+                                <span class="ml-5">123 Excellence Avenue, Elite District<br>Wellness City, State 12345</span>
+                            </p>
+                        </div>
+                        <div class="card-ultra p-4 mb-4">
+                            <p class="has-text-grey-dark mb-0" style="font-size: 1.1rem;">
+                                <i class="fas fa-phone has-text-secondary mr-3" style="color: var(--secondary-color);"></i>
+                                <strong>24/7 Premium Support</strong><br>
+                                <span class="ml-5">(555) 123-ELITE (35483)</span>
+                            </p>
+                        </div>
+                        <div class="card-ultra p-4 mb-4">
+                            <p class="has-text-grey-dark mb-0" style="font-size: 1.1rem;">
+                                <i class="fas fa-envelope has-text-secondary mr-3" style="color: var(--secondary-color);"></i>
+                                <strong>Elite Support Team</strong><br>
+                                <span class="ml-5">excellence@kndesign-premium.org</span>
+                            </p>
+                        </div>
+                        <div class="card-ultra p-4">
+                            <p class="has-text-grey-dark mb-0" style="font-size: 1.1rem;">
+                                <i class="fas fa-clock has-text-secondary mr-3" style="color: var(--secondary-color);"></i>
+                                <strong>Always Available</strong><br>
+                                <span class="ml-5">24/7 Premium Crisis Support & Concierge Services</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6">
+                    <div class="card-ultra p-5">
+                        <h3 class="title is-3" style="color: var(--primary-color); margin-bottom: 2rem;">Send Premium Message</h3>
+                        <form>
+                            <div class="field">
+                                <div class="control">
+                                    <input class="input form-ultra" type="text" placeholder="Your Full Name" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div class="control">
+                                    <input class="input form-ultra" type="email" placeholder="Premium Email Address" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div class="control">
+                                    <textarea class="textarea form-ultra" placeholder="Your Premium Message" rows="6" required></textarea>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div class="control">
+                                    <button type="submit" class="btn-ultra">
+                                        <i class="fas fa-paper-plane mr-2"></i>Send Premium Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-ultra">
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="columns">
+                <div class="column is-4">
+                    <div class=" mb-4">
+                        <img src="./logo.jpg" style="height: 70px" alt="">
+                    </div>
+                    <p class="mb-4" style="font-size: 1.1rem; line-height: 1.7;">
+                        Providing world-class, compassionate mental health support and premium crisis intervention services 
+                        to help elite individuals find their path to extraordinary recovery and lifelong wellness excellence.
+                    </p>
+                </div>
+                <div class="column is-4">
+                    <h4 class="title is-5 has-text-white mb-4">Premium Contact</h4>
+                    <p class="mb-3">
+                        <i class="fas fa-map-marker-alt mr-3"></i>
+                        123 Excellence Avenue, Wellness City
+                    </p>
+                    <p class="mb-3">
+                        <i class="fas fa-phone mr-3"></i>
+                        (555) 123-ELITE
+                    </p>
+                    <p class="mb-4">
+                        <i class="fas fa-envelope mr-3"></i>
+                        excellence@kndesign-premium.org
+                    </p>
+                    
+                    <div class="field has-addons">
+                        <div class="control is-expanded">
+                            <input class="input form-ultra" type="email" placeholder="Subscribe to Premium Updates">
+                        </div>
+                        <div class="control">
+                            <button class="button" style="background: var(--gradient-secondary); color: white; border: none; padding:  24px; border-radius: 0 20px 20px 0;">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <h4 class="title is-5 has-text-white mb-4">Connect with Excellence</h4>
+                    <div class="buttons">
+                        <a class="button is-rounded glow-ultra" style="background: var(--gradient-secondary); color: white; width: 60px; height: 60px;">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a class="button is-rounded glow-ultra" style="background: var(--gradient-secondary); color: white; width: 60px; height: 60px;">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+                        <a class="button is-rounded glow-ultra" style="background: var(--gradient-secondary); color: white; width: 60px; height: 60px;">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a class="button is-rounded glow-ultra" style="background: var(--gradient-secondary); color: white; width: 60px; height: 60px;">
+                            <i class="fab fa-linkedin-in fa-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr style="background-color: rgba(255,255,255,0.2); margin: 3rem 0 2rem 0;">
+            <div class="has-text-centered">
+                <p style="font-size: 1.1rem;">&copy; 2025 KN Design Premium Mental Health Excellence. All rights reserved. | 
+                   <a href="#" class="has-text-white" style="text-decoration: underline;">Privacy Policy</a> | 
+                   <a href="#" class="has-text-white" style="text-decoration: underline;">Terms of Premium Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.getElementById('burger').addEventListener('click', function() {
+            const navMenu = document.getElementById('nav-menu');
+            this.classList.toggle('is-active');
+            navMenu.classList.toggle('is-active');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('is-scrolled');
+            } else {
+                navbar.classList.remove('is-scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form handling
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const inputs = this.querySelectorAll('input, textarea');
+                let isValid = true;
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.style.borderColor = '#ff3860';
+                        input.style.boxShadow = '0 0 0 6px rgba(255, 56, 96, 0.15)';
+                        isValid = false;
+                    } else {
+                        input.style.borderColor = 'var(--secondary-color)';
+                        input.style.boxShadow = '0 0 0 6px rgba(2, 180, 190, 0.15)';
+                    }
+                });
+                
+                if (isValid) {
+                    const button = this.querySelector('button[type="submit"]');
+                    const originalHTML = button.innerHTML;
+                    
+                    button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending Message...';
+                    button.disabled = true;
+                    
+                    setTimeout(() => {
+                        button.innerHTML = '<i class="fas fa-check mr-2"></i>Message Sent!';
+                        
+                        setTimeout(() => {
+                            button.innerHTML = originalHTML;
+                            button.disabled = false;
+                            this.reset();
+                            
+                            inputs.forEach(input => {
+                                input.style.borderColor = 'rgba(72, 46, 147, 0.1)';
+                                input.style.boxShadow = 'var(--shadow-sm)';
+                            });
+                        }, 2500);
+                    }, 2000);
+                }
+            });
+        }
+
+        // Newsletter subscription
+        const newsletterButton = document.querySelector('.field.has-addons button');
+        if (newsletterButton) {
+            newsletterButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                const input = this.parentElement.previousElementSibling.querySelector('input');
+                
+                if (input.value.includes('@') && input.value.includes('.')) {
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i>';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalHTML;
+                        input.value = '';
+                    }, 2000);
+                }
+            });
+        }
+  // Initialize Events Swiper
+        const eventsSwiper = new Swiper('.eventsSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.eventsSwiper .swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.eventsSwiper .swiper-button-next',
+                prevEl: '.eventsSwiper .swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            },
+        });
+
+        // Initialize News Swiper
+        const newsSwiper = new Swiper('.newsSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.newsSwiper .swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.newsSwiper .swiper-button-next',
+                prevEl: '.newsSwiper .swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            },
+        });
+
+        // Initialize Gallery Swiper
+        const gallerySwiper = new Swiper('.gallerySwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.gallerySwiper .swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.gallerySwiper .swiper-button-next',
+                prevEl: '.gallerySwiper .swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            },
+        });
+
+        // Initialize Endorsements Swiper
+        const endorsementsSwiper = new Swiper('.endorsementsSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 6000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.endorsementsSwiper .swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.endorsementsSwiper .swiper-button-next',
+                prevEl: '.endorsementsSwiper .swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            },
+        });
+
+        // Event handlers
+        function openEventDetails(eventId) {
+            alert(`Opening event details for: ${eventId}`);
+            // Implement your modal or navigation logic here
+        }
+
+        function openGalleryItem(itemId) {
+            alert(`Opening gallery item: ${itemId}`);
+            // Implement your lightbox or modal logic here
+        }
+
+        // Pause autoplay on hover
+        document.querySelectorAll('.swiper').forEach(swiper => {
+            swiper.addEventListener('mouseenter', () => {
+                const swiperInstance = swiper.swiper;
+                if (swiperInstance && swiperInstance.autoplay) {
+                    swiperInstance.autoplay.stop();
+                }
+            });
+
+            swiper.addEventListener('mouseleave', () => {
+                const swiperInstance = swiper.swiper;
+                if (swiperInstance && swiperInstance.autoplay) {
+                    swiperInstance.autoplay.start();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
